@@ -356,11 +356,7 @@ def gerar_roteiros(alunos, frota_2130, frota_22):
 
 
 def candidatos_a_monitor(alunos):
-    for grupo in ("IDA E RETORNO", "SÓ RETORNO"):
-        candidatos = [a for a in alunos if a["grupo"] == grupo]
-        if candidatos:
-            return candidatos
-    return []
+    return [a for a in alunos if a["grupo"] == "IDA E RETORNO"]
 
 
 def sortear_monitores(roteiros, semente):
