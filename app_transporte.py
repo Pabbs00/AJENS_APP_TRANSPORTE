@@ -355,11 +355,20 @@ def gerar_roteiros(alunos, frota_2130, frota_22):
     return Resultado(fila_2130, fila_22, roteiros_2130, roteiros_22, espera, sem_vaga)
 
 
+def candidatos_a_monitor(alunos):
+    for grupo in ("IDA E RETORNO", "SÓ RETORNO"):
+        candidatos = [a for a in alunos if a["grupo"] == grupo]
+        if candidatos:
+            return candidatos
+    return []
+
+
 def sortear_monitores(roteiros, semente):
     for rot in roteiros:
-        if rot.alunos:
+        candidatos = candidatos_a_monitor(rot.alunos)
+        if candidatos:
             rng = random.Random(f"{semente}-{rot.horario}-{rot.id}")
-            rot.monitor_uid = rng.choice(rot.alunos)["uid"]
+            rot.monitor_uid = rng.choice(candidatos)["uid"]
 
 
 def construir_mapa_cores(instituicoes):
